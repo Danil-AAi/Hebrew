@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music 24/7</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f0f0f0; }
+        .container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        button { padding: 10px 20px; font-size: 1rem; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px; }
+        button:disabled { background-color: #ccc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Music 24/7</h1>
+        <div id="song-info">
+            {% if song %}
+                <p>Now Playing: <span id="song-name">{{ song.filename }}</span></p>
+                <button id="save-btn" onclick="saveSong({{ song.id }})" {% if song.is_saved %}disabled{% endif %}>
+                    {% if song.is_saved %}Saved!{% else %}Save this Song{% endif %}
+                </button>
+            {% else %}
+                <p>No song is currently playing.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        async function saveSong(songId) {
+            const btn = document.getElementById('save-btn');
+            try {
+                const response = await fetch(`/api/save/${songId}`, { method: 'POST' });
+                if (response.ok) {
+                    btn.innerText = 'Saved!';
+                    btn.disabled = true;
+                } else {
+                    alert('Failed to save song.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Auto-refresh every 30 seconds to check for new song
+        setInterval(() => {
+            location.reload();
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+music_channel.db
+music_files/
+*.log
+background.jpg
+verification/
